@@ -4,7 +4,15 @@
 <title>{title ?: 'TC11 – Tennis Club'}</title>
 <meta name="description" content="{description ?: 'TC11 — Tennis pour tous et toutes, du loisir à la compétition, pour enfants et adultes.'}" />
 
-<!-- Palette TC11 (terre battue / balle) -->
+<meta name="theme-color" content="#1e4a35" />
+{#include partials/theme-init.html /}
+
+<!-- Polices des thèmes (téléchargées seulement si le thème actif les utilise) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Caslon+Text:wght@400;700&display=swap" />
+
+<!-- Thèmes TC11 (couleurs, polices, arrondis, logo) : voir data/themes.yml -->
 <link rel="stylesheet" href="/style.css" />
 
 <!-- Tailwind CSS (bundled with Quarkus Web Bundler) -->
@@ -29,7 +37,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="theme-color" content="#e15a0b" />
 
 <script>
   window.TC11_REACTIONS_CONFIG = { backend: 'giscus' };

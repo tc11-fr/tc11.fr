@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b">
+<header class="sticky top-0 z-40 backdrop-blur bg-[var(--tc-header-bg)] border-b">
   <div 
     class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4"
     x-data="{ open: false }"
@@ -7,26 +7,31 @@
       mq.addEventListener('change', e => { if(e.matches) open = false });
     "
   >
-    <img src="/assets/tc11-logo.png" alt="Logo TC11" class="w-10 h-10 rounded-md ring-2 ring-tc-yellow" />
-    <div class="flex-1">
-      <h1 class="font-extrabold tracking-tight text-lg">TC11</h1>
-      <p class="text-xs text-slate-500">Tennis pour tous et toutes, du loisir à la compétition, pour enfants et adultes.</p>
+    <a href="/" class="shrink-0" aria-label="TC11 – accueil">
+      <span class="tc-badge w-12 h-12" role="img" aria-label="Logo Tennis Club Paris 11"></span>
+    </a>
+    <div class="flex-1 min-w-0">
+      <h1 class="tc-brand font-bold">Tennis Club Paris 11</h1>
+      <p class="tc-tagline text-xs text-tc-muted">Tennis pour tous et toutes, du loisir à la compétition, pour enfants et adultes.</p>
     </div>
+    {#if cdi:themes.switcher}
+    {#include partials/theme-switcher.html /}
+    {/if}
     <!-- Bouton menu mobile -->
     <button
       @click="open = !open"
-      class="md:hidden ml-auto p-2 rounded-lg hover:bg-slate-100 focus:outline-none"
+      class="md:hidden p-2 rounded-lg hover:bg-tc-surface-alt focus:outline-none"
       aria-label="Ouvrir le menu"
     >
       <span class="iconify" data-icon="mdi:menu" style="font-size: 2rem;"></span>
     </button>
     <!-- Menu desktop -->
     <nav class="hidden md:flex items-center gap-6 text-sm">
-      <a href="/#actus" class="hover:text-tc-orange">Actus</a>
-      <a href="/#galerie" class="hover:text-tc-orange">Galerie</a>
-      <a href="/#club" class="hover:text-tc-orange">Le Club</a>
-      <a href="/#tarifs" class="hover:text-tc-orange">Tarifs</a>
-      <a href="/#contact" class="hover:text-tc-orange">Contact</a>
+      <a href="/#actus" class="hover:text-tc-primary">Actus</a>
+      <a href="/#galerie" class="hover:text-tc-primary">Galerie</a>
+      <a href="/#club" class="hover:text-tc-primary">Le Club</a>
+      <a href="/#tarifs" class="hover:text-tc-primary">Tarifs</a>
+      <a href="/#contact" class="hover:text-tc-primary">Contact</a>
       <a href="#" class="btn btn-primary ml-2" onclick="openTenUp(event)">Mon espace TenUp</a>
     </nav>
     <!-- Menu mobile déroulant : DOIT ÊTRE DANS LE MÊME x-data -->
@@ -34,13 +39,13 @@
       x-show="open"
       x-cloak
       @click.away="open = false"
-      class="md:hidden bg-white border-t shadow-soft px-4 py-4 flex flex-col gap-4 text-base absolute top-full left-0 w-full z-50"
+      class="md:hidden bg-tc-surface border-t shadow-soft px-4 py-4 flex flex-col gap-4 text-base absolute top-full left-0 w-full z-50"
     >
-      <a href="/#actus" class="hover:text-tc-orange" @click="open = false">Actus</a>
-      <a href="/#galerie" class="hover:text-tc-orange" @click="open = false">Galerie</a>
-      <a href="/#club" class="hover:text-tc-orange" @click="open = false">Le Club</a>
-      <a href="/#tarifs" class="hover:text-tc-orange" @click="open = false">Tarifs</a>
-      <a href="/#contact" class="hover:text-tc-orange" @click="open = false">Contact</a>
+      <a href="/#actus" class="hover:text-tc-primary" @click="open = false">Actus</a>
+      <a href="/#galerie" class="hover:text-tc-primary" @click="open = false">Galerie</a>
+      <a href="/#club" class="hover:text-tc-primary" @click="open = false">Le Club</a>
+      <a href="/#tarifs" class="hover:text-tc-primary" @click="open = false">Tarifs</a>
+      <a href="/#contact" class="hover:text-tc-primary" @click="open = false">Contact</a>
       <a href="/#" class="btn btn-primary w-full mt-2" @click="open = false" onclick="openTenUp(event)">Mon espace TenUp</a>
       <script>
         function openTenUp(e) {

@@ -48,3 +48,6 @@ package-lock.json
 /.quarkus/cli/plugins/
 # TLS Certificates
 .certs/
+
+# Fichiers sources locaux (logos HD, maquettes) : ne pas pousser
+local/
