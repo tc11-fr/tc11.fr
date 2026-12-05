@@ -1,31 +1,203 @@
-:root{
-  --tc-orange:#e15a0b;        /* terre battue principale */
-  --tc-orange-dark:#b94808;   /* hover / contrastes */
-  --tc-yellow:#ffd400;        /* balle de tennis */
-  --tc-yellow-dark:#e6bf00;
-  --tc-white:#ffffff;
-  --tc-ink:#0f172a;           /* gris bleuté lisible */
+/* ==========================================================================
+   Thèmes TC11
+   Chaque thème ne fait que redéfinir des variables : les templates
+   n'utilisent que les classes sémantiques (tc-primary, tc-surface, …).
+   Le thème actif est porté par <html data-theme="…"> (partials/theme-init.html).
+   Pour ajouter un thème : copier un bloc [data-theme] ci-dessous puis le
+   déclarer dans data/themes.yml.
+   Couleurs officielles du logo : vert #1E4A35, crème #F4EFE3, marine #1F2A44.
+   ========================================================================== */
+
+/* --- Terre battue (thème historique, ancien logo) --- */
+[data-theme="terre-battue"]{
+  --tc-primary:#e15a0b;        /* terre battue principale */
+  --tc-primary-dark:#b94808;   /* hover / contrastes */
+  --tc-on-primary:#ffffff;
+  --tc-accent:#ffd400;         /* balle de tennis */
+  --tc-accent-dark:#e6bf00;
+  --tc-on-accent:#111111;
+  --tc-bg:#ffffff;
+  --tc-surface:#ffffff;
+  --tc-surface-alt:#f8fafc;    /* lignes alternées, zones douces */
+  --tc-tint:rgb(225 90 11 / .05); /* fond des sections colorées */
+  --tc-ink:#0f172a;            /* gris bleuté lisible */
+  --tc-ink-soft:#334155;
+  --tc-muted:#64748b;
+  --tc-line:#e2e8f0;
+  --tc-header-bg:rgb(255 255 255 / .7);
+  --tc-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  --tc-font-heading: var(--tc-font-body);
+  --tc-radius:.75rem;          /* boutons */
+  --tc-radius-card:.75rem;     /* cartes, tableaux */
+  --tc-radius-lg:1.5rem;       /* bannière à la une */
+  --tc-logo:none;              /* écusson rond (nouveaux thèmes) */
+  --tc-legacy-logo-display:inline-block;
+  --tc-badge-display:none;
+  color-scheme: light;
 }
-body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--tc-ink);}
-.btn{display:inline-block;padding:.8rem 1.2rem;border-radius:.75rem;font-weight:700}
-.btn-primary{background:var(--tc-orange);color:var(--tc-white)}
-.btn-primary:hover{background:var(--tc-orange-dark)}
-.chip{background:var(--tc-yellow); color:#111; font-weight:700; padding:.25rem .6rem; border-radius:999px;}
+
+/* --- Club house : logo vert & crème (thème par défaut, voir data/themes.yml) --- */
+:root,
+[data-theme="club-house"]{
+  --tc-primary:#1e4a35;
+  --tc-primary-dark:#143325;
+  --tc-on-primary:#f4efe3;
+  --tc-accent:#f4efe3;
+  --tc-accent-dark:#e6dfcd;
+  --tc-on-accent:#1e4a35;
+  --tc-bg:#f4efe3;
+  --tc-surface:#fbf8f1;
+  --tc-surface-alt:#efe8d9;
+  --tc-tint:rgb(30 74 53 / .06);
+  --tc-ink:#1b2b22;
+  --tc-ink-soft:#33463b;
+  --tc-muted:#64705f;
+  --tc-line:#ddd3bf;
+  --tc-header-bg:rgb(244 239 227 / .88);
+  --tc-font-body:"Inter", ui-sans-serif, system-ui, sans-serif;
+  --tc-font-heading:"Libre Caslon Text", Georgia, serif;
+  --tc-radius:.25rem;
+  --tc-radius-card:.375rem;
+  --tc-radius-lg:.75rem;
+  --tc-logo:url("/assets/logo/tc11-vert-et-creme.png");
+  --tc-legacy-logo-display:none;
+  --tc-badge-display:block;
+  color-scheme: light;
+}
+
+/* --- Marine : logo marine & blanc --- */
+[data-theme="marine"]{
+  --tc-primary:#1f2a44;
+  --tc-primary-dark:#141c2f;
+  --tc-on-primary:#ffffff;
+  --tc-accent:#ffffff;
+  --tc-accent-dark:#e7eaf1;
+  --tc-on-accent:#1f2a44;
+  --tc-bg:#ffffff;
+  --tc-surface:#ffffff;
+  --tc-surface-alt:#f3f5f9;
+  --tc-tint:rgb(31 42 68 / .05);
+  --tc-ink:#1f2a44;
+  --tc-ink-soft:#3a4560;
+  --tc-muted:#6a7389;
+  --tc-line:#dfe3ec;
+  --tc-header-bg:rgb(255 255 255 / .85);
+  --tc-font-body:"Inter", ui-sans-serif, system-ui, sans-serif;
+  --tc-font-heading:"Libre Caslon Text", Georgia, serif;
+  --tc-radius:999px;
+  --tc-radius-card:.5rem;
+  --tc-radius-lg:1rem;
+  --tc-logo:url("/assets/logo/tc11-marine-et-blanc.png");
+  --tc-legacy-logo-display:none;
+  --tc-badge-display:block;
+  color-scheme: light;
+}
+
+/* --- Gazon : logo blanc & vert, très clair et aéré --- */
+[data-theme="gazon"]{
+  --tc-primary:#1e4a35;
+  --tc-primary-dark:#143325;
+  --tc-on-primary:#ffffff;
+  --tc-accent:#dfeadf;
+  --tc-accent-dark:#cbdccb;
+  --tc-on-accent:#1e4a35;
+  --tc-bg:#ffffff;
+  --tc-surface:#ffffff;
+  --tc-surface-alt:#f4f8f4;
+  --tc-tint:rgb(30 74 53 / .04);
+  --tc-ink:#17261e;
+  --tc-ink-soft:#33463b;
+  --tc-muted:#667a6d;
+  --tc-line:#dbe6dd;
+  --tc-header-bg:rgb(255 255 255 / .85);
+  --tc-font-body:"Inter", ui-sans-serif, system-ui, sans-serif;
+  --tc-font-heading:"Inter", ui-sans-serif, system-ui, sans-serif;
+  --tc-radius:.5rem;
+  --tc-radius-card:1rem;
+  --tc-radius-lg:1.5rem;
+  --tc-logo:url("/assets/logo/tc11-blanc-et-vert.png");
+  --tc-legacy-logo-display:none;
+  --tc-badge-display:block;
+  color-scheme: light;
+}
+
+/* --- Nocturne : sombre, vert profond et crème --- */
+[data-theme="nocturne"]{
+  --tc-primary:#f4efe3;
+  --tc-primary-dark:#e2dac6;
+  --tc-on-primary:#13281d;
+  --tc-accent:#f4efe3;
+  --tc-accent-dark:#e2dac6;
+  --tc-on-accent:#13281d;
+  --tc-bg:#0f2018;
+  --tc-surface:#152b20;
+  --tc-surface-alt:#1a3427;
+  --tc-tint:rgb(244 239 227 / .03);
+  --tc-ink:#f4efe3;
+  --tc-ink-soft:#d6d0c1;
+  --tc-muted:#a0a898;
+  --tc-line:#264335;
+  --tc-header-bg:rgb(15 32 24 / .85);
+  --tc-font-body:"Inter", ui-sans-serif, system-ui, sans-serif;
+  --tc-font-heading:"Libre Caslon Text", Georgia, serif;
+  --tc-radius:.25rem;
+  --tc-radius-card:.375rem;
+  --tc-radius-lg:.75rem;
+  --tc-logo:url("/assets/logo/tc11-vert-et-creme.png");
+  --tc-legacy-logo-display:none;
+  --tc-badge-display:block;
+  color-scheme: dark;
+}
+
+/* Anciens noms conservés pour le contenu existant (articles, pages statiques) */
+:root, [data-theme]{
+  --tc-orange:var(--tc-primary);
+  --tc-orange-dark:var(--tc-primary-dark);
+  --tc-yellow:var(--tc-accent);
+  --tc-yellow-dark:var(--tc-accent-dark);
+  --tc-white:var(--tc-on-primary);
+}
+
+body{font-family:var(--tc-font-body); color:var(--tc-ink); background:var(--tc-bg);}
+h1,h2,h3,h4,h5{font-family:var(--tc-font-heading);}
+/* Thèmes "écusson" à empattements : titres en capitales espacées, comme le logo */
+:is([data-theme="club-house"],[data-theme="marine"],[data-theme="nocturne"]) :is(h1,h2,h3){text-transform:uppercase; letter-spacing:.08em; font-weight:400;}
+:is([data-theme="club-house"],[data-theme="marine"],[data-theme="nocturne"]) :is(h4,h5){font-weight:700; letter-spacing:0;}
+:is([data-theme="club-house"],[data-theme="nocturne"]) .btn{text-transform:uppercase; letter-spacing:.1em; font-size:.85rem; font-weight:600}
+[data-theme="gazon"] :is(h1,h2,h3){letter-spacing:-.02em;}
+
+.btn{display:inline-block;padding:.8rem 1.2rem;border-radius:var(--tc-radius);font-weight:700}
+.btn-primary{background:var(--tc-primary);color:var(--tc-on-primary)}
+.btn-primary:hover{background:var(--tc-primary-dark)}
+.chip{background:var(--tc-accent); color:var(--tc-on-accent); font-weight:700; padding:.25rem .6rem; border-radius:999px;}
 .icon-btn{
   display:inline-flex; align-items:center; justify-content:center;
   width:44px; height:44px; border-radius:9999px;
-  background:var(--tc-yellow); color:#111; font-size:22px;
+  background:var(--tc-accent); color:var(--tc-on-accent); font-size:22px;
   box-shadow:0 6px 16px rgba(0,0,0,.18);
   transition:transform .15s ease, background-color .2s ease;
 }
-.icon-btn:hover{ background:var(--tc-yellow-dark); transform:translateY(-1px); }
+.icon-btn:hover{ background:var(--tc-accent-dark); transform:translateY(-1px); }
 .btn-tenup{
   display:inline-flex; align-items:center; gap:.5rem;
-  padding:.7rem 1rem; border-radius:.75rem; font-weight:700;
-  background:var(--tc-white); color:var(--tc-orange);
-  border:2px solid var(--tc-orange);
+  padding:.7rem 1rem; border-radius:var(--tc-radius); font-weight:700;
+  background:var(--tc-surface); color:var(--tc-primary);
+  border:2px solid var(--tc-primary);
 }
-.btn-tenup:hover{ background:var(--tc-orange); color:#fff; }
+.btn-tenup:hover{ background:var(--tc-primary); color:var(--tc-on-primary); }
+
+/* Logo : ancien logo (Terre battue) ou écusson rond du thème actif.
+   Seule l'image du thème actif est téléchargée (background-image). */
+.tc-logo-legacy{display:var(--tc-legacy-logo-display)}
+.tc-badge{display:var(--tc-badge-display); background:var(--tc-logo) center/contain no-repeat; border-radius:999px; flex-shrink:0}
+.tc-brand-new{display:var(--tc-badge-display); font-family:var(--tc-font-heading); text-transform:uppercase; letter-spacing:.12em; font-size:1rem; line-height:1.2}
+.tc-brand-legacy{display:var(--tc-legacy-logo-display)}
+[data-theme="gazon"] .tc-badge{box-shadow:0 0 0 1px var(--tc-line)}  /* écusson blanc sur fond blanc */
+@media (max-width:639px){ .tc-tagline{display:var(--tc-legacy-logo-display)} } /* en-tête mobile allégé avec l'écusson */
+
+/* Sélecteur de thème */
+.tc-theme-swatch{display:inline-block; width:1rem; height:1rem; border-radius:999px; box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15); flex-shrink:0}
+.tc-theme-option[aria-checked="true"]{background:var(--tc-tint); font-weight:700}
  /* Correction affichage listes et paragraphes dans le contenu principal */
 .prose ul { list-style-type: disc; margin-left: 2em; margin-bottom: 1.2em; }
 .prose ol { list-style-type: decimal; margin-left: 2em; margin-bottom: 1.2em; }
@@ -44,7 +216,7 @@ body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ari
   font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--tc-orange);
+  color: var(--tc-primary);
 }
 .prose h3 {
   margin-top: 1.7em;
@@ -70,7 +242,7 @@ body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ari
   margin: 0 0 1.2em 2em;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.07);
-  background: #fff;
+  background: var(--tc-surface);
   /* Pour éviter que l'image ne dépasse du parent sur mobile */
   width: 100%;
   max-width: 300px;

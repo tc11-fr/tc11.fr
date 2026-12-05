@@ -8,15 +8,15 @@ layout: layouts/page.html
 
   <div x-data="actusData()" x-init="fetchActus()">
     <section class="max-w-6xl mx-auto px-4 pt-8" x-show="highlightedActu" x-cloak>
-      <div class="rounded-3xl bg-tc-orange text-white p-6 md:p-8 shadow-soft">
+      <div class="rounded-3xl bg-tc-primary text-tc-on-primary p-6 md:p-8 shadow-soft">
         <div class="md:flex md:items-center md:justify-between gap-6">
           <div>
-            <p class="text-sm font-bold uppercase tracking-wide text-white/80" x-text="highlightedActu ? 'À la une · ' + highlightedActu.categorie : ''"></p>
+            <p class="text-sm font-bold uppercase tracking-wide text-tc-on-primary/80" x-text="highlightedActu ? 'À la une · ' + highlightedActu.categorie : ''"></p>
             <h3 class="mt-2 text-2xl md:text-3xl font-extrabold" x-text="highlightedActu ? highlightedActu.titre : ''"></h3>
-            <p class="mt-3 max-w-3xl text-white/90" x-text="highlightedActu ? highlightedActu.resume : ''"></p>
+            <p class="mt-3 max-w-3xl text-tc-on-primary/90" x-text="highlightedActu ? highlightedActu.resume : ''"></p>
           </div>
           <div class="mt-4 md:mt-0 flex flex-wrap gap-3">
-            <a :href="highlightedActu ? highlightedActu.lien : '#actus'" class="btn bg-white text-tc-orange hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" x-text="highlightedActu ? highlightedActu.lienTexte : 'Voir le détail →'"></a>
+            <a :href="highlightedActu ? highlightedActu.lien : '#actus'" class="btn bg-tc-surface text-tc-primary hover:bg-tc-surface-alt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-on-primary" x-text="highlightedActu ? highlightedActu.lienTexte : 'Voir le détail →'"></a>
           </div>
         </div>
       </div>
@@ -26,19 +26,19 @@ layout: layouts/page.html
     <section id="actus" class="max-w-6xl mx-auto px-4 py-12">
       <div class="flex items-baseline justify-between mb-6">
         <h3 class="text-2xl font-extrabold">Actualités</h3>
-        <span class="text-sm text-slate-500">MàJ <span id="maj-date"></span></span>
+        <span class="text-sm text-tc-muted">MàJ <span id="maj-date"></span></span>
       </div>
       <div class="">
         <div class="grid md:grid-cols-3 gap-6">
           <template x-for="actu in actus.slice(0, visible)" :key="actu.lien + '-' + actu.date">
             <article class="p-5 border rounded-xl hover:shadow-soft transition">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-tc-orange" x-text="actu.categorie"></span>
-                <span class="text-xs text-slate-400" x-text="formatActuDate(actu.date)"></span>
+                <span class="text-xs font-bold text-tc-primary" x-text="actu.categorie"></span>
+                <span class="text-xs text-tc-muted" x-text="formatActuDate(actu.date)"></span>
               </div>
               <h4 class="font-bold mb-2" x-text="actu.titre"></h4>
-              <p class="text-slate-600 mb-3" x-text="actu.resume"></p>
-              <a :href="actu.lien" class="text-tc-orange hover:text-tc-orange-dark text-sm font-semibold" x-text="actu.lienTexte"></a>
+              <p class="text-tc-ink-soft mb-3" x-text="actu.resume"></p>
+              <a :href="actu.lien" class="text-tc-primary hover:text-tc-primary-dark text-sm font-semibold" x-text="actu.lienTexte"></a>
             </article>
           </template>
         </div>
@@ -50,11 +50,11 @@ layout: layouts/page.html
   </div>
 
   <!-- Galerie Instagram -->
-  <section id="galerie" class="bg-[color:var(--tc-orange)]/5 py-12">
+  <section id="galerie" class="bg-tc-tint py-12">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-2xl font-extrabold">Galerie Instagram</h3>
-        <a class="text-sm font-semibold text-tc-orange hover:text-tc-orange-dark" target="_blank" href="https://www.instagram.com/tc11assb/">@tc11assb →</a>
+        <a class="text-sm font-semibold text-tc-primary hover:text-tc-primary-dark" target="_blank" href="https://www.instagram.com/tc11assb/">@tc11assb →</a>
       </div>
 
       <!-- Grille responsive de posts intégrés -->
@@ -70,19 +70,19 @@ layout: layouts/page.html
 <section id="club" class="max-w-6xl mx-auto px-4 py-12">
   <h3 class="text-2xl font-extrabold mb-3">Le Club</h3>
 
-  <p class="text-slate-700 mb-4">
+  <p class="text-tc-ink-soft mb-4">
     <strong>TC11</strong> : Tennis pour toutes et tous, du loisir à la compétition,
     pour enfants (à partir de 5 ans) et adultes.
   </p>
-  <p class="text-slate-700 mb-4">
+  <p class="text-tc-ink-soft mb-4">
     600 adhérents. 33% de joueurs classés. 8 sites pour jouer dans le 11e et à proximité.
     7 profs diplômés. 9 bénévoles. 1 École de tennis. 1 Centre d'Entraînement Jeunes.
     Cours collectifs adultes. 1 pôle arbitrage. 10 équipes engagées en compétitions.
   </p>
-  <p class="text-slate-700 mb-4">
+  <p class="text-tc-ink-soft mb-4">
     Club récompensé pour son action en faveur du tennis féminin. Club labellisé <em>Tennis Santé</em>.
   </p>
-  <p class="text-slate-700 mb-6">
+  <p class="text-tc-ink-soft mb-6">
     <strong>Reprise des cours collectifs le 15 septembre</strong>.
   </p>
 
@@ -93,8 +93,8 @@ layout: layouts/page.html
          class="block border rounded-xl overflow-hidden hover:shadow-soft transition">
         <img :src="installation.image" :alt="installation.name" class="w-full h-40 object-cover">
         <div class="p-4">
-          <h5 class="font-bold text-tc-orange" x-text="installation.name"></h5>
-          <p class="text-sm text-slate-600" x-text="installation.terrains + ' terrain' + (installation.terrains > 1 ? 's' : '') + ' — Revêtement : ' + installation.surface"></p>
+          <h5 class="font-bold text-tc-primary" x-text="installation.name"></h5>
+          <p class="text-sm text-tc-ink-soft" x-text="installation.terrains + ' terrain' + (installation.terrains > 1 ? 's' : '') + ' — Revêtement : ' + installation.surface"></p>
         </div>
       </a>
     </template>
@@ -108,22 +108,22 @@ layout: layouts/page.html
 
 
   <!-- Grille tarifaire -->
-  <section id="tarifs" class="bg-[color:var(--tc-orange)]/5 py-12 border-t">
+  <section id="tarifs" class="bg-tc-tint py-12 border-t">
     <div class="max-w-6xl mx-auto px-4">
       <h3 class="text-2xl font-extrabold mb-3">Tarifs 2026–2027</h3>
 
-      <p class="text-slate-700 mb-2">
+      <p class="text-tc-ink-soft mb-2">
         La souscription en cours encadrés comprend également : l'utilisation en jeu libre des terrains sur les créneaux disponibles, les animations thématiques, une carte « invités ».
       </p>
-      <p class="text-slate-700 mb-2">
+      <p class="text-tc-ink-soft mb-2">
         Les cours collectifs encadrés ne sont ouverts que sous réserve de l'inscription de 4 joueurs au minimum par cours.
       </p>
-      <p class="text-slate-700 mb-6">
+      <p class="text-tc-ink-soft mb-6">
         Conformément au règlement du club, aucun remboursement n'est possible en cas de cours annulés pour cause d'intempéries ou pour cas de force majeure. Un avoir pour la saison suivante au prorata des séances encadrées est proposé en cas de difficultés de santé sur un trimestre continu et sur présentation d'un certificat médical.
       </p>
 
       <div class="overflow-x-auto rounded-xl shadow-soft">
-        <table class="w-full table-fixed text-sm text-left border-collapse bg-white" style="min-width:760px">
+        <table class="w-full table-fixed text-sm text-left border-collapse bg-tc-surface" style="min-width:760px">
           <colgroup>
             <col style="width:14%">
             <col style="width:24%">
@@ -135,7 +135,7 @@ layout: layouts/page.html
             <col style="width:8%">
           </colgroup>
           <thead>
-            <tr class="bg-tc-orange text-white">
+            <tr class="bg-tc-primary text-tc-on-primary">
               <th class="px-4 py-3 font-bold">Formule</th>
               <th class="px-4 py-3 font-bold">Appellation</th>
               <th class="px-4 py-3 font-bold">Durée</th>
@@ -146,9 +146,9 @@ layout: layouts/page.html
               <th class="px-4 py-3 font-bold text-right">Social&nbsp;<sup>(2)</sup><br><span class="font-normal text-xs">−15&nbsp;%</span></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr class="bg-slate-50">
-              <td class="px-4 py-3 font-semibold text-slate-700" rowspan="2">Cotisation obligatoire (FFT)</td>
+          <tbody class="divide-y divide-tc-line">
+            <tr class="bg-tc-surface-alt">
+              <td class="px-4 py-3 font-semibold text-tc-ink-soft" rowspan="2">Cotisation obligatoire (FFT)</td>
               <td class="px-4 py-3">Adhésion et licence</td>
               <td class="px-4 py-3">1 sept – 31 août</td>
               <td class="px-4 py-3">—</td>
@@ -157,7 +157,7 @@ layout: layouts/page.html
               <td class="px-4 py-3 text-right">—</td>
               <td class="px-4 py-3 text-right">—</td>
             </tr>
-            <tr class="bg-slate-50">
+            <tr class="bg-tc-surface-alt">
               <td class="px-4 py-3">Carte 5 invités</td>
               <td class="px-4 py-3">1 an</td>
               <td class="px-4 py-3">Tout terrain</td>
@@ -167,7 +167,7 @@ layout: layouts/page.html
               <td class="px-4 py-3 text-right">—</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-slate-700" rowspan="5">École de tennis</td>
+              <td class="px-4 py-3 font-semibold text-tc-ink-soft" rowspan="5">École de tennis</td>
               <td class="px-4 py-3">Jeunes (en extérieur)</td>
               <td class="px-4 py-3">1h</td>
               <td class="px-4 py-3">Découvert</td>
@@ -212,8 +212,8 @@ layout: layouts/page.html
               <td class="px-4 py-3 text-right">546&nbsp;€</td>
               <td class="px-4 py-3 text-right">663&nbsp;€</td>
             </tr>
-            <tr class="bg-slate-50">
-              <td class="px-4 py-3 font-semibold text-slate-700" rowspan="2">Adultes</td>
+            <tr class="bg-tc-surface-alt">
+              <td class="px-4 py-3 font-semibold text-tc-ink-soft" rowspan="2">Adultes</td>
               <td class="px-4 py-3">Adulte (en extérieur)</td>
               <td class="px-4 py-3">1h</td>
               <td class="px-4 py-3">Découvert</td>
@@ -222,7 +222,7 @@ layout: layouts/page.html
               <td class="px-4 py-3 text-right">371&nbsp;€</td>
               <td class="px-4 py-3 text-right">450&nbsp;€</td>
             </tr>
-            <tr class="bg-slate-50">
+            <tr class="bg-tc-surface-alt">
               <td class="px-4 py-3">Adulte Intensif (en extérieur)</td>
               <td class="px-4 py-3">1h30</td>
               <td class="px-4 py-3">Découvert</td>
@@ -232,7 +232,7 @@ layout: layouts/page.html
               <td class="px-4 py-3 text-right">586&nbsp;€</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-slate-700">Compétition</td>
+              <td class="px-4 py-3 font-semibold text-tc-ink-soft">Compétition</td>
               <td class="px-4 py-3">Adulte (en intérieur)</td>
               <td class="px-4 py-3">1h30</td>
               <td class="px-4 py-3">Couvert</td>
@@ -241,8 +241,8 @@ layout: layouts/page.html
               <td class="px-4 py-3 text-right">525&nbsp;€</td>
               <td class="px-4 py-3 text-right">637&nbsp;€</td>
             </tr>
-            <tr class="bg-slate-50">
-              <td class="px-4 py-3 font-semibold text-slate-700">Tennis-Santé</td>
+            <tr class="bg-tc-surface-alt">
+              <td class="px-4 py-3 font-semibold text-tc-ink-soft">Tennis-Santé</td>
               <td class="px-4 py-3">Tennis-Santé — Carnet 10 séances</td>
               <td class="px-4 py-3">1h</td>
               <td class="px-4 py-3">—</td>
@@ -255,26 +255,26 @@ layout: layouts/page.html
         </table>
       </div>
 
-      <p class="text-xs text-slate-500 mt-4">
+      <p class="text-xs text-tc-muted mt-4">
         <sup>(1)</sup> Le tarif famille s'applique à partir du 3<sup>e</sup> membre d'une famille adhérent au club sur le tarif le moins élevé.
       </p>
-      <p class="text-xs text-slate-500 mt-1">
+      <p class="text-xs text-tc-muted mt-1">
         <sup>(2)</sup> Le tarif social s'applique aux étudiants et demandeurs d'emploi sur présentation d'un justificatif valide au moment de l'adhésion.
       </p>
     </div>
   </section>
 
   <!-- Contact / Réservations -->
-  <section id="contact" class="bg-white py-12 border-t">
+  <section id="contact" class="bg-tc-surface py-12 border-t">
   <div class="max-w-6xl mx-auto px-4">
       <h3 class="text-2xl font-extrabold mb-3">Contact</h3>
-      <p class="text-slate-600 mb-6">Une question ? Envie de rejoindre le club ?</p>
+      <p class="text-tc-ink-soft mb-6">Une question ? Envie de rejoindre le club ?</p>
       <div class="flex flex-col items-center gap-4">
         <a href="mailto:{contact:email}" class="btn btn-primary inline-flex items-center gap-2">
           <span class="iconify" data-icon="mdi:email"></span>
           Nous contacter par email
         </a>
-        <p class="text-sm text-slate-500">{contact:email}</p>
+        <p class="text-sm text-tc-muted">{contact:email}</p>
       </div>
     </div>
   </section>

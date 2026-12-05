@@ -1,0 +1,33 @@
+# Thèmes visuels du site (styles définis dans public/style.css, blocs [data-theme="…"]).
+# - defaultTheme : thème appliqué aux visiteurs qui n'ont rien choisi
+# - switcher     : affiche (true) ou masque (false) le sélecteur de thème dans l'en-tête
+# Un thème peut aussi être forcé via l'URL, ex. https://tc11.fr/?theme=club-house
+# primary / secondary : couleurs de la pastille dans le sélecteur (primary sert aussi de theme-color mobile)
+defaultTheme: club-house  # garder aligné avec le bloc :root de public/style.css
+switcher: true
+list:
+  - id: terre-battue
+    name: Terre battue
+    description: Orange et jaune balle, ancien logo (historique)
+    primary: "#e15a0b"
+    secondary: "#ffd400"
+  - id: club-house
+    name: Club house
+    description: Logo vert & crème, titres à empattements
+    primary: "#1e4a35"
+    secondary: "#f4efe3"
+  - id: marine
+    name: Marine
+    description: Logo marine & blanc, sobre et institutionnel
+    primary: "#1f2a44"
+    secondary: "#ffffff"
+  - id: gazon
+    name: Gazon
+    description: Logo blanc & vert, clair et moderne
+    primary: "#1e4a35"
+    secondary: "#dfeadf"
+  - id: nocturne
+    name: Nocturne
+    description: Mode sombre, vert profond et crème
+    primary: "#0f2018"
+    secondary: "#f4efe3"

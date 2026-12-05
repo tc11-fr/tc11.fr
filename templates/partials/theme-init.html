@@ -1,0 +1,32 @@
+<!-- Thème : appliqué avant le rendu pour éviter un flash (liste dans data/themes.yml) -->
+<script>
+(function () {
+  var themes = \{ {#for t in cdi:themes.list}'{t.id}': '{t.primary}'{#if !t_isLast}, {/if}{/for} \};
+  var fallback = '{cdi:themes.defaultTheme}';
+  var key = 'tc11-theme';
+
+  function apply(id) {
+    if (!themes[id]) id = fallback;
+    document.documentElement.setAttribute('data-theme', id);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', themes[id]);
+    return id;
+  }
+
+  var chosen = null;
+  try {
+    var fromUrl = new URLSearchParams(window.location.search).get('theme');
+    if (fromUrl && themes[fromUrl]) localStorage.setItem(key, fromUrl);
+    chosen = localStorage.getItem(key);
+  } catch (e) {}
+
+  window.TC11_THEME = \{
+    current: apply(chosen),
+    set: function (id) {
+      try { localStorage.setItem(key, id); } catch (e) {}
+      this.current = apply(id);
+      return this.current;
+    }
+  \};
+})();
+</script>

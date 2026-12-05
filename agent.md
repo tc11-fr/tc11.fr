@@ -101,10 +101,28 @@ content/posts/2025-06-01-tournoi-ete/
 └── resultats.pdf
 ```
 
+## 🎨 Visual Themes
+
+The site ships several **style-only** themes that visitors can switch between at runtime (palette icon in the header). They are *not* Roq themes: a Roq theme (`site.theme`) is a build-time Maven module providing layouts, so only one can be active per build. Our themes only change CSS variables (colors, fonts, radii, logo), so they can be switched live without rebuilding.
+
+- **Theme list & settings**: `data/themes.yml` (Roq Data, read in templates via `{cdi:themes}`)
+  - `defaultTheme`: theme applied when the visitor hasn't picked one
+  - `switcher`: show/hide the theme picker in the header
+- **Theme styles**: `public/style.css`, one `[data-theme="<id>"]` block per theme
+- **Logos**: `public/assets/logo/` (192 px PNG of the round badge, 3 official colorways). Each theme picks one with `--tc-logo`; `terre-battue` keeps the legacy `tc11-logo.png`. HD source files live in `local/` (git-ignored, never commit them).
+- **Tailwind mapping**: `src/main/resources/web/app.css` exposes the variables as `tc-*` colors
+- **Runtime**: `templates/partials/theme-init.html` sets `<html data-theme>` before first paint (choice saved in `localStorage` under `tc11-theme`); `templates/partials/theme-switcher.html` is the picker
+- **Preview a theme via URL**: `/?theme=club-house`
+
+**Rule for templates/content:** use semantic classes only — `bg-tc-primary`, `text-tc-on-primary`, `text-tc-primary`, `bg-tc-accent`, `bg-tc-surface`, `bg-tc-surface-alt`, `bg-tc-tint`, `text-tc-ink`, `text-tc-ink-soft`, `text-tc-muted`, `border-tc-line`. Avoid hardcoded `bg-white`, `text-slate-*` or hex colors, otherwise the dark theme (`nocturne`) breaks. The legacy `tc-orange`/`tc-yellow` names still work as aliases of primary/accent.
+
+**Adding a theme:** copy a `[data-theme]` block in `public/style.css`, give it a new id, then declare it in `data/themes.yml`.
+
 ## 🏗️ Project Layout
 
 ```
 tc11.fr/
+├── data/themes.yml        # Visual themes list + default theme (Roq Data)
 ├── content/               # Site content (Markdown/HTML pages)
 │   ├── index.html         # Homepage
 │   ├── actus.json         # News list data file (auto-generated)

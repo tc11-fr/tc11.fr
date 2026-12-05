@@ -4,12 +4,35 @@
 @source "../../content/**/*.html";
 @source "../../content/**/*.md";
 
+/* Les couleurs pointent vers les variables de thème définies dans public/style.css */
 @theme {
-  --color-tc-orange: var(--tc-orange);
-  --color-tc-orange-dark: var(--tc-orange-dark);
-  --color-tc-yellow: var(--tc-yellow);
-  --color-tc-yellow-dark: var(--tc-yellow-dark);
-  --color-tc-white: var(--tc-white);
+  --color-tc-primary: var(--tc-primary);
+  --color-tc-primary-dark: var(--tc-primary-dark);
+  --color-tc-on-primary: var(--tc-on-primary);
+  --color-tc-accent: var(--tc-accent);
+  --color-tc-accent-dark: var(--tc-accent-dark);
+  --color-tc-on-accent: var(--tc-on-accent);
+  --color-tc-bg: var(--tc-bg);
+  --color-tc-surface: var(--tc-surface);
+  --color-tc-surface-alt: var(--tc-surface-alt);
+  --color-tc-tint: var(--tc-tint);
   --color-tc-ink: var(--tc-ink);
+  --color-tc-ink-soft: var(--tc-ink-soft);
+  --color-tc-muted: var(--tc-muted);
+  --color-tc-line: var(--tc-line);
+  /* Anciens noms, conservés pour le contenu existant */
+  --color-tc-orange: var(--tc-primary);
+  --color-tc-orange-dark: var(--tc-primary-dark);
+  --color-tc-yellow: var(--tc-accent);
+  --color-tc-yellow-dark: var(--tc-accent-dark);
+  --color-tc-white: var(--tc-on-primary);
   --shadow-soft: 0 10px 25px rgba(0,0,0,.08);
+  /* Arrondis pilotés par le thème (cartes, bannière) */
+  --radius-xl: var(--tc-radius-card);
+  --radius-3xl: var(--tc-radius-lg);
+}
+
+/* Bordures Tailwind (`border`, `divide-*`) alignées sur le thème */
+@layer base {
+  *, ::after, ::before { border-color: var(--tc-line); }
 }
