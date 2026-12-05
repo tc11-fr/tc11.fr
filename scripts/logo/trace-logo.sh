@@ -2,8 +2,9 @@
 # Vectorise le logo TC11 à partir du film de l'encre claire fourni à l'imprimeur
 # et régénère les 3 SVG du site (public/assets/logo/).
 #
-# Usage : scripts/logo/trace-logo.sh <film-encre-claire.svg|pdf-rendu.svg>
-#   ex.  scripts/logo/trace-logo.sh local/TC11-logo-2-couleurs-v3/1-vert-et-creme/films-par-encre/film-creme.svg
+# Usage : scripts/logo/trace-logo.sh [film-encre-claire.svg]
+#   Par défaut : branding/source/tc11-film-encre-claire.svg (film "crème" du graphiste,
+#   identique pour les 3 coloris). Passer un autre fichier si le logo change.
 #
 # Prérequis : potrace, rsvg-convert (librsvg), ImageMagick ou GraphicsMagick, python3.
 #
@@ -13,8 +14,8 @@
 # coloris partagent la même géométrie, seules les 2 couleurs changent.
 set -euo pipefail
 
-FILM=${1:?"usage: $0 <film-encre-claire.svg>"}
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+FILM=${1:-"$ROOT/branding/source/tc11-film-encre-claire.svg"}
 OUT="$ROOT/public/assets/logo"
 SIZE=2000
 TMP=$(mktemp -d)
@@ -35,4 +36,4 @@ build tc11-marine-et-blanc.svg '#1F2A44'      '#FFFFFF'
 build tc11-blanc-et-vert.svg   '#FFFFFF'      '#1E4A35'
 
 ls -l "$OUT"/*.svg
-echo "Pensez à relancer scripts/logo/build-instagram.sh si le logo a changé."
+echo "Photo Instagram : scripts/logo/build-instagram.sh (ou tout d un coup : scripts/logo/build-all.sh)"
