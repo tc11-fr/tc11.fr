@@ -109,7 +109,7 @@ The site ships several **style-only** themes that visitors can switch between at
   - `defaultTheme`: theme applied when the visitor hasn't picked one
   - `switcher`: show/hide the theme picker in the header
 - **Theme styles**: `public/style.css`, one `[data-theme="<id>"]` block per theme
-- **Logos**: `public/assets/logo/` (192 px PNG of the round badge, 3 official colorways). Each theme picks one with `--tc-logo`; `terre-battue` keeps the legacy `tc11-logo.png`. HD source files live in `local/` (git-ignored, never commit them).
+- **Logos**: `public/assets/logo/` (192 px PNG of the round badge, 3 official colorways). Each theme picks one with `--tc-logo`. HD source files live in `local/` (git-ignored, never commit them).
 - **Tailwind mapping**: `src/main/resources/web/app.css` exposes the variables as `tc-*` colors
 - **Runtime**: `templates/partials/theme-init.html` sets `<html data-theme>` before first paint (choice saved in `localStorage` under `tc11-theme`); `templates/partials/theme-switcher.html` is the picker
 - **Preview a theme via URL**: `/?theme=club-house`

@@ -6,11 +6,6 @@
 defaultTheme: club-house  # garder aligné avec le bloc :root de public/style.css
 switcher: true
 list:
-  - id: terre-battue
-    name: Terre battue
-    description: Orange et jaune balle, ancien logo (historique)
-    primary: "#e15a0b"
-    secondary: "#ffd400"
   - id: club-house
     name: Club house
     description: Logo vert & crème, titres à empattements

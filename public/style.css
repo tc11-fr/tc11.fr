@@ -8,34 +8,6 @@
    Couleurs officielles du logo : vert #1E4A35, crème #F4EFE3, marine #1F2A44.
    ========================================================================== */
 
-/* --- Terre battue (thème historique, ancien logo) --- */
-[data-theme="terre-battue"]{
-  --tc-primary:#e15a0b;        /* terre battue principale */
-  --tc-primary-dark:#b94808;   /* hover / contrastes */
-  --tc-on-primary:#ffffff;
-  --tc-accent:#ffd400;         /* balle de tennis */
-  --tc-accent-dark:#e6bf00;
-  --tc-on-accent:#111111;
-  --tc-bg:#ffffff;
-  --tc-surface:#ffffff;
-  --tc-surface-alt:#f8fafc;    /* lignes alternées, zones douces */
-  --tc-tint:rgb(225 90 11 / .05); /* fond des sections colorées */
-  --tc-ink:#0f172a;            /* gris bleuté lisible */
-  --tc-ink-soft:#334155;
-  --tc-muted:#64748b;
-  --tc-line:#e2e8f0;
-  --tc-header-bg:rgb(255 255 255 / .7);
-  --tc-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
-  --tc-font-heading: var(--tc-font-body);
-  --tc-radius:.75rem;          /* boutons */
-  --tc-radius-card:.75rem;     /* cartes, tableaux */
-  --tc-radius-lg:1.5rem;       /* bannière à la une */
-  --tc-logo:none;              /* écusson rond (nouveaux thèmes) */
-  --tc-legacy-logo-display:inline-block;
-  --tc-badge-display:none;
-  color-scheme: light;
-}
-
 /* --- Club house : logo vert & crème (thème par défaut, voir data/themes.yml) --- */
 :root,
 [data-theme="club-house"]{
@@ -60,8 +32,6 @@
   --tc-radius-card:.375rem;
   --tc-radius-lg:.75rem;
   --tc-logo:url("/assets/logo/tc11-vert-et-creme.png");
-  --tc-legacy-logo-display:none;
-  --tc-badge-display:block;
   color-scheme: light;
 }
 
@@ -88,8 +58,6 @@
   --tc-radius-card:.5rem;
   --tc-radius-lg:1rem;
   --tc-logo:url("/assets/logo/tc11-marine-et-blanc.png");
-  --tc-legacy-logo-display:none;
-  --tc-badge-display:block;
   color-scheme: light;
 }
 
@@ -116,8 +84,6 @@
   --tc-radius-card:1rem;
   --tc-radius-lg:1.5rem;
   --tc-logo:url("/assets/logo/tc11-blanc-et-vert.png");
-  --tc-legacy-logo-display:none;
-  --tc-badge-display:block;
   color-scheme: light;
 }
 
@@ -144,8 +110,6 @@
   --tc-radius-card:.375rem;
   --tc-radius-lg:.75rem;
   --tc-logo:url("/assets/logo/tc11-vert-et-creme.png");
-  --tc-legacy-logo-display:none;
-  --tc-badge-display:block;
   color-scheme: dark;
 }
 
@@ -186,14 +150,11 @@ h1,h2,h3,h4,h5{font-family:var(--tc-font-heading);}
 }
 .btn-tenup:hover{ background:var(--tc-primary); color:var(--tc-on-primary); }
 
-/* Logo : ancien logo (Terre battue) ou écusson rond du thème actif.
-   Seule l'image du thème actif est téléchargée (background-image). */
-.tc-logo-legacy{display:var(--tc-legacy-logo-display)}
-.tc-badge{display:var(--tc-badge-display); background:var(--tc-logo) center/contain no-repeat; border-radius:999px; flex-shrink:0}
-.tc-brand-new{display:var(--tc-badge-display); font-family:var(--tc-font-heading); text-transform:uppercase; letter-spacing:.12em; font-size:1rem; line-height:1.2}
-.tc-brand-legacy{display:var(--tc-legacy-logo-display)}
+/* Logo : écusson rond du thème actif (seule l'image du thème actif est téléchargée) */
+.tc-badge{display:block; background:var(--tc-logo) center/contain no-repeat; border-radius:999px; flex-shrink:0}
+.tc-brand{font-family:var(--tc-font-heading); text-transform:uppercase; letter-spacing:.12em; font-size:1rem; line-height:1.2}
 [data-theme="gazon"] .tc-badge{box-shadow:0 0 0 1px var(--tc-line)}  /* écusson blanc sur fond blanc */
-@media (max-width:639px){ .tc-tagline{display:var(--tc-legacy-logo-display)} } /* en-tête mobile allégé avec l'écusson */
+@media (max-width:639px){ .tc-tagline{display:none} } /* en-tête mobile allégé */
 
 /* Sélecteur de thème */
 .tc-theme-swatch{display:inline-block; width:1rem; height:1rem; border-radius:999px; box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15); flex-shrink:0}
