@@ -5,7 +5,6 @@ category: "Stages"
 date: "2026-09-27"
 layout: layouts/post.html
 labelDetails: "Infos et inscription →"
-homepageHighlight: true
 ---
 
 Le TC 11 propose deux semaines de stages jeunes pendant les vacances de la Toussaint, au centre sportif Alain Mimoun, sur terrains couverts.
