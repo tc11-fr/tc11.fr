@@ -5,7 +5,7 @@
 # Prérequis : rsvg-convert (librsvg).
 #
 # Entrée  : public/assets/logo/tc11-vert-et-creme.svg
-# Sorties (non versionnées, cf. .gitignore) :
+# Sorties (versionnées) :
 #           branding/instagram/tc11-instagram.svg       (vectoriel)
 #           branding/instagram/tc11-instagram-1080.png  (à envoyer sur Instagram,
 #                                                        qui n'accepte pas le SVG)

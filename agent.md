@@ -109,7 +109,7 @@ The site ships several **style-only** themes that visitors can switch between at
   - `defaultTheme`: theme applied when the visitor hasn't picked one
   - `switcher`: show/hide the theme picker in the header
 - **Theme styles**: `public/style.css`, one `[data-theme="<id>"]` block per theme
-- **Logos**: `public/assets/logo/` (SVG of the round badge, 3 official colorways, traced with potrace from the printer ink films: one `<circle>` + one path, only the 2 fills differ). Each theme picks one with `--tc-logo`. Regenerate them (and the git-ignored Instagram profile picture in `branding/instagram/`) with `scripts/logo/build-all.sh`, from the versioned source `branding/source/tc11-film-encre-claire.svg`; see `branding/README.md`. The full designer package lives in `local/` (git-ignored, never commit it).
+- **Logos**: `public/assets/logo/` (SVG of the round badge, 3 official colorways, traced with potrace from the printer ink films: one `<circle>` + one path, only the 2 fills differ). Each theme picks one with `--tc-logo`. Regenerate them (and the Instagram profile picture in `branding/instagram/`, also versioned) with `scripts/logo/build-all.sh`, from the versioned source `branding/source/tc11-film-encre-claire.svg`; see `branding/README.md`. The full designer package lives in `local/` (git-ignored, never commit it).
 - **Tailwind mapping**: `src/main/resources/web/app.css` exposes the variables as `tc-*` colors
 - **Runtime**: `templates/partials/theme-init.html` sets `<html data-theme>` before first paint (choice saved in `localStorage` under `tc11-theme`); `templates/partials/theme-switcher.html` is the picker
 - **Preview a theme via URL**: `/?theme=club-house`

@@ -6,8 +6,8 @@
 | `public/assets/logo/tc11-vert-et-creme.svg` | Logo du site (thèmes Club house, Nocturne) | oui |
 | `public/assets/logo/tc11-marine-et-blanc.svg` | Logo du site (thème Marine) | oui |
 | `public/assets/logo/tc11-blanc-et-vert.svg` | Logo du site (thème Gazon) | oui |
-| `branding/instagram/tc11-instagram.svg` | Photo de profil Instagram, vectorielle | non, générée |
-| `branding/instagram/tc11-instagram-1080.png` | Photo de profil Instagram, à envoyer (Instagram n'accepte pas le SVG) | non, générée |
+| `branding/instagram/tc11-instagram.svg` | Photo de profil Instagram, vectorielle | oui, générée |
+| `branding/instagram/tc11-instagram-1080.png` | Photo de profil Instagram, à envoyer (Instagram n'accepte pas le SVG) | oui, générée |
 
 Couleurs officielles : vert `#1E4A35`, crème `#F4EFE3`, marine `#1F2A44`, blanc `#FFFFFF`.
 

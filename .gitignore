@@ -52,5 +52,3 @@ package-lock.json
 # Fichiers sources locaux (logos HD, maquettes) : ne pas pousser
 local/
 
-# Logo : fichiers générés par scripts/logo/build-instagram.sh
-branding/instagram/
