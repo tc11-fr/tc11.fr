@@ -31,7 +31,7 @@
   --tc-radius:.25rem;
   --tc-radius-card:.375rem;
   --tc-radius-lg:.75rem;
-  --tc-logo:url("/assets/logo/tc11-vert-et-creme.png");
+  --tc-logo:url("/assets/logo/tc11-vert-et-creme.svg");
   color-scheme: light;
 }
 
@@ -57,7 +57,7 @@
   --tc-radius:999px;
   --tc-radius-card:.5rem;
   --tc-radius-lg:1rem;
-  --tc-logo:url("/assets/logo/tc11-marine-et-blanc.png");
+  --tc-logo:url("/assets/logo/tc11-marine-et-blanc.svg");
   color-scheme: light;
 }
 
@@ -83,7 +83,7 @@
   --tc-radius:.5rem;
   --tc-radius-card:1rem;
   --tc-radius-lg:1.5rem;
-  --tc-logo:url("/assets/logo/tc11-blanc-et-vert.png");
+  --tc-logo:url("/assets/logo/tc11-blanc-et-vert.svg");
   color-scheme: light;
 }
 
@@ -109,7 +109,7 @@
   --tc-radius:.25rem;
   --tc-radius-card:.375rem;
   --tc-radius-lg:.75rem;
-  --tc-logo:url("/assets/logo/tc11-vert-et-creme.png");
+  --tc-logo:url("/assets/logo/tc11-vert-et-creme.svg");
   color-scheme: dark;
 }
 
