@@ -6,7 +6,7 @@ date: "2026-12-05"
 layout: layouts/post.html
 labelDetails: "En savoir plus →"
 cover: "nouveau-logo-tc11.png"
-homepageHighlight: true
+homepageHighlight: false
 ---
 
 Le TC11 fait peau neuve avec un **nouveau logo**, et les **nouveaux t-shirts du club** arrivent !
@@ -30,6 +30,8 @@ Trois coloris au choix :
 Petit écusson côté cœur, grand visuel « Tennis Club Paris 11 » dans le dos.
 
 ## Comment commander ?
+
+> 🛍️ **Mise à jour du 9 décembre : la boutique est ouverte !** T-shirts, tote bag et sacs de sport sont en vente sur HelloAsso. Tous les détails (prix, tailles, retrait) sont dans l'article [La boutique du TC11 est ouverte !](/posts/la-boutique-du-tc11-est-ouverte/).
 
 - **Lundi 7 décembre**, un mail est envoyé à tous les adhérents pour passer commande sur **HelloAsso**.
 - Les profs relaieront le message sur les **groupes WhatsApp**.
