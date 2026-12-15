@@ -6,7 +6,7 @@ date: "2026-12-09"
 layout: layouts/post.html
 labelDetails: "Je commande →"
 cover: "nouveau-logo-tc11.png"
-homepageHighlight: true
+homepageHighlight: false
 ---
 
 Chères adhérentes, chers adhérents,
