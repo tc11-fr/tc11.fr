@@ -4,7 +4,7 @@
 
 ## Preview
 
-💡 Comment `/preview` on this PR to trigger a preview deployment.
+💡 Comment `/preview` on this PR to trigger a preview deployment (write access required).
 
 ## Checklist
 
